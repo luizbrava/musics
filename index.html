@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Trilha Sonora 💙</title>
+    
+    <!-- Importando fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-profundo: #0f172a;
+            --azul-marinho: #1e3a8a;
+            --azul-vibrante: #2563eb;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--azul-profundo);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #f0f9ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            padding-bottom: 80px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efeito de Notas Musicais Flutuantes */
+        .music-note {
+            position: fixed;
+            bottom: -10vh;
+            color: rgba(37, 99, 235, 0.4);
+            font-size: 2rem;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Animação de Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cabeçalho */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--azul-marinho);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--azul-vibrante);
+            max-width: 600px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 20px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Container da Playlist */
+        .playlist-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Cartões de Música (Glassmorphism) */
+        .song-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .song-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .song-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--azul-marinho);
+            border-bottom: 2px dashed rgba(37, 99, 235, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .song-description {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Ocultar bordas originais do iframe do Spotify */
+        iframe {
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Notas Musicais Flutuantes -->
+    <div id="notes-container"></div>
+
+    <!-- Cabeçalho -->
+    <section class="hero reveal">
+        <h1>A Nossa Sintonia</h1>
+        <p>Um pequeno espaço digital com as melodias que me fazem pensar em você, moxao. Cada uma dessas faixas tem um pedacinho do que eu sinto quando lembro do seu sorriso.</p>
+    </section>
+
+    <!-- Playlist -->
+    <section class="playlist-container">
+        
+        <!-- Música 1 -->
+        <div class="song-card reveal">
+            <div class="song-number">Faixa 01</div>
+            <p class="song-description">"Sabe aquela música que tocou logo no início e me fez pensar que algo especial estava começando?"</p>
+            <!-- COLE O LINK EMBED DO SPOTIFY ABAIXO -->
+            <iframe src="https://open.spotify.com/embed/track/4qqbJUIOyBTCNrcFtGtNbU?utm_source=generator&si=19ef9f45dff14bbd" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <!-- Música 2 -->
+        <div class="song-card reveal">
+            <div class="song-number">Faixa 02</div>
+            <p class="song-description">"A letra dessa aqui parece que foi escrita exatamente para a gente."</p>
+            <!-- COLE O LINK EMBED DO SPOTIFY ABAIXO -->
+            <iframe src="https://open.spotify.com/embed/track/0E5BbvYTC4QoZ718oH0WFv?utm_source=generator&si=533a886237204c22" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <!-- Música 3 -->
+        <div class="song-card reveal">
+            <div class="song-number">Faixa 03</div>
+            <p class="song-description">"Essa tem o ritmo perfeito para tocar enquanto a gente dirige sem rumo por ai."</p>
+            <!-- COLE O LINK EMBED DO SPOTIFY ABAIXO -->
+            <iframe src="https://open.spotify.com/embed/track/5H6Qw1ZQcJfUUBDVwk5SHt?utm_source=generator&si=b9ba06dd694e4af4" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <!-- Música 4 -->
+        <div class="song-card reveal">
+            <div class="song-number">Faixa 04</div>
+            <p class="song-description">"Paz. É isso que eu sinto quando ouço essa música e imagino você do meu lado."</p>
+            <!-- COLE O LINK EMBED DO SPOTIFY ABAIXO -->
+            <iframe src="https://open.spotify.com/embed/track/4sD8v1ghvSMD5w6zr3P2lQ?utm_source=generator&si=24dc388358144b28" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <!-- Música 5 -->
+        <div class="song-card reveal">
+            <div class="song-number">Faixa 05</div>
+            <p class="song-description">"A volta de piri, fez essa musica ser a nossa music de verdade"</p>
+            <!-- COLE O LINK EMBED DO SPOTIFY ABAIXO -->
+            <iframe src="https://open.spotify.com/embed/track/5agC5wI07VVfe5dQfXmud8?utm_source=generator&si=f8e62905c6444aa7" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+    </section>
+
+    <script>
+        // --- 1. Notas Musicais Flutuantes ---
+        function createNote() {
+            const note = document.createElement('div');
+            note.classList.add('music-note');
+            
+            // Notas musicais variadas
+            const notes = ['♪', '♫', '♩', '♬'];
+            note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+            
+            // Posição aleatória
+            note.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamanho aleatório
+            const size = Math.random() * 1 + 0.8;
+            note.style.transform = `scale(${size})`;
+            
+            // Velocidade aleatória
+            note.style.animationDuration = Math.random() * 5 + 7 + 's';
+            
+            document.getElementById('notes-container').appendChild(note);
+            
+            setTimeout(() => {
+                note.remove();
+            }, 12000);
+        }
+
+        // Criar notas em um intervalo suave
+        setInterval(createNote, 800);
+
+        // --- 2. Animação de Revelação ao Fazer Scroll ---
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend);
+            };
+
+            const displayScrollElement = (element) => {
+                element.classList.add('active');
+            };
+
+            reveals.forEach((el) => {
+                if (elementInView(el, 1.15)) {
+                    displayScrollElement(el);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', revealElements);
+    </script>
+</body>
+</html>
